@@ -24,6 +24,14 @@
     }
     .films-intro.is-collapsed { bottom: 50vh; }
 
+    /* Final state: leaves fixed positioning, joins normal document flow so it scrolls with the page */
+    .films-intro.is-settled {
+      position: relative;
+      inset: auto;
+      height: 50vh;
+      transition: none;
+    }
+
     /* Black overlay */
     .films-bg {
       position: absolute;
@@ -207,6 +215,10 @@
       padding-top: calc(50vh + 40px);
       opacity: 1;
       pointer-events: auto;
+    }
+    .films-content.is-settled {
+      padding-top: 40px;
+      transition: opacity 0.6s ease;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -404,6 +416,11 @@
         })
         .then(function () {
           content.classList.add("is-visible");  /* Reveal film cards */
+          return wait(900);
+        })
+        .then(function () {
+          intro.classList.add("is-settled");    /* Detach intro from fixed positioning */
+          content.classList.add("is-settled");  /* Collapse padding to match new in-flow layout */
         });
     })();
   </script>
